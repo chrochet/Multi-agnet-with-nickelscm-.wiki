@@ -29,7 +29,7 @@
 
 수요/재고/안전재고/리드타임을 입력하면 **권장 발주일**, **재고 소진 시점**, **부족 위험**을 계산한다.
 
-<img width="1715" height="900" alt="image" src="https://github.com/user-attachments/assets/5d56fc70-b89c-4d34-831f-02e5266a88fe" />
+<img width="900" height="900" alt="image" src="https://github.com/user-attachments/assets/5d56fc70-b89c-4d34-831f-02e5266a88fe" />
 
 
 ## 🧩 핵심 기능
