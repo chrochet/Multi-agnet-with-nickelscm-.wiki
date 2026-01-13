@@ -1,21 +1,21 @@
-
 # 01. Streamlit UI (app.py)
 
 ## 📌 목적
 
-사용자 입력(재고/수요/리드타임 등)을 기반으로 **니켈 구매 의사결정 지원 프로세스(P1~P8)** 를 Streamlit 멀티페이지 UI로 제공한다.
+Streamlit 기반으로 **SRM & SCM 통합 관리 시스템**을 구현하고, P1~P7(분석 페이지)와 P8(의사결정 Agent)를 **멀티페이지 UI**로 제공한다.
 
-* **P1~P7 에이전트 기능을 탭/페이지 형태로 제공**
-* 사용자가 입력한 값은 세션 상태로 관리되며, 각 에이전트 분석의 공통 기준으로 활용
+* 사이드바에서 프로세스 단계(P1~P8)를 선택
+* 각 페이지는 `mypages/` 폴더의 모듈로 분리되어 유지보수 용이
 
 ---
 
 ## 🧩 UI 구성 흐름
 
-1. 사용자가 재고, 수요, 안전재고, 리드타임 등 입력
-2. 입력값을 `st.session_state`에 저장하여 전체 페이지에서 공유
-3. 사이드바/멀티페이지 구조로 P1~P7 접근
-4. 필요 시 P8에서 전체 에이전트 결과를 통합하여 리포트 생성
+1. 앱 실행 시 프로젝트 루트 경로를 `sys.path`에 등록하여 내부 모듈을 안정적으로 import
+2. Streamlit 페이지 설정(`st.set_page_config`)을 통해 Wide 레이아웃 적용
+3. 사이드바 라디오 메뉴에서 단계 선택
+4. 선택된 메뉴에 따라 해당 페이지 함수 실행
+5. P8 선택 시 챗 UI(st.chat_message / st.chat_input)로 자연어 질문 입력 → `p8_agent_main()` 실행
 
 ---
 
@@ -23,67 +23,97 @@
 
 ### 1) 환경 변수 준비 (.env)
 
-프로젝트 루트에 `.env` 파일을 생성하고 아래 형식으로 작성한다.
+프로젝트 루트에 `.env` 파일을 만들고 아래와 같이 작성한다.
 
 ```bash
 OPENAI_API_KEY=발급받은_API_KEY
-# (필요 시) 추가 API 키
-# NAVER_CLIENT_ID=
-# NAVER_CLIENT_SECRET=
 ```
 
 ### 2) 실행 명령어
 
 ```bash
-python -m streamlit run app.py
+streamlit run app.py
 ```
 
 ---
 
-## ✔️ 1. 멀티페이지 구성
+## ✔️ 1. 멀티페이지 구조
 
-* `mypages/` 폴더에 P1~P8 페이지를 구성
-* Streamlit 사이드바에서 페이지 선택 가능
+`mypages/` 폴더에서 단계별 페이지를 분리하여 관리한다.
 
-💻 code | 멀티페이지 구조 예시
+💻 code | 프로젝트 구조 예시
 
 ```text
 app.py
-└─ mypages/
-   ├─ p1_plan.py
-   ├─ p2_purchase.py
-   ├─ p3_customs.py
-   ├─ p4_logistics.py
-   ├─ p5_quality.py
-   ├─ p6_finance.py
-   ├─ p7_inventory.py
-   └─ p8_agent.py
+mypages/
+  __init__.py
+  p1_plan.py
+  p2_purchase.py
+  p3_customs.py
+  p4_logistics.py
+  p5_quality.py
+  p6_finance.py
+  p7_inventory.py
+  p8_agent.py
 ```
 
 ---
 
-## ✔️ 2. 사용자 입력 → 공통 상태(Session State) 관리
+## ✔️ 2. 사이드바 라우팅(UI 메뉴 → 페이지 실행)
 
-사용자 입력값은 `st.session_state`에 저장하여 **P1~P7 전 페이지에서 동일하게 활용**한다.
+앱의 사이드바에서 단계별 프로세스를 선택하고, 선택 결과에 따라 해당 페이지 함수가 실행된다.
 
-💻 code | 세션 상태 예시
+💻 code | 사이드바 메뉴 + 라우팅(app.py)
 
 ```python
-import streamlit as st
+st.sidebar.title("📦 프로세스 선택")
 
-def init_state():
-    if "inventory" not in st.session_state:
-        st.session_state.inventory = 0
-    if "demand" not in st.session_state:
-        st.session_state.demand = 0
-    if "leadtime" not in st.session_state:
-        st.session_state.leadtime = 0
+menu_options = {
+    "📝 계획(수요/발주 계획)": "1.",
+    "🛒 구매": "2.",
+    "📄 수입 통관 준비": "3.",
+    "🚚 운송·물류 진행": "4.",
+    "✅ 품질 관리": "5.",
+    "💰 재무·회계 처리": "6.",
+    "🏭 재고 및 생산 투입 관리": "7.",
+    "🤖 의사결정 agent": "8."
+}
 
-init_state()
+selected_page_title = st.sidebar.radio("업무 단계", list(menu_options.keys()))
+menu = menu_options[selected_page_title]
 
-st.session_state.inventory = st.number_input("현재 재고", min_value=0)
-st.session_state.demand = st.number_input("예상 수요", min_value=0)
-st.session_state.leadtime = st.number_input("리드타임(일)", min_value=0)
+if menu.startswith("1."):
+    page1()
+elif menu.startswith("2."):
+    page2()
+elif menu.startswith("3."):
+    page3()
+...
+elif menu.startswith("8."):
+    st.title("8. 🤖 AI 의사결정 에이전트")
+    p8_agent_main(prompt)
 ```
 
 ---
+
+## ✔️ 3. P8 챗봇 UI 인터페이스
+
+P8은 일반 페이지가 아니라 **챗봇 스타일 UI**로 구현되어, 사용자가 자연어로 질문하면 `p8_agent_main()`이 실행된다.
+
+💻 code | 대화 UI(app.py)
+
+```python
+if "agent_messages" not in st.session_state:
+    st.session_state.agent_messages = [
+        {"role": "assistant", "content": "안녕하세요! 구매 의사결정에 필요한 분석을 도와드리겠습니다. 무엇을 분석해드릴까요?"}
+    ]
+
+for message in st.session_state.agent_messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"], unsafe_allow_html=True)
+
+if prompt := st.chat_input("여기에 질문을 입력하세요..."):
+    st.session_state.agent_messages.append({"role": "user", "content": prompt})
+    with st.chat_message("assistant"):
+        p8_agent_main(prompt)
+```
