@@ -19,7 +19,6 @@
 4. **P6 Finance**: 공급사 시나리오 비교 + 총원가(관세/부가세/환율) 계산
 5. **P7 Inventory**: FIFO 재고관리 + 재주문점(ROP) 기반 발주 권고
 
----
 
 
 ---
@@ -115,10 +114,3 @@
 <img src="https://github.com/user-attachments/assets/77f504c1-1e85-4192-9bcc-ea785da86404" width="800" height="500"/>
 
 
-## 🧩 핵심 기능
-
-* Lot별 재고 관리(잔여수량)
-* 생산 투입 처리(FIFO 차감)
-* 최근 7일 소모량 기반 일평균 사용량 계산
-* ROP 계산 → 발주 필요/부족 수량 분석
-* (옵션) 구매 요청 메일 초안 생성(OpenAI)
