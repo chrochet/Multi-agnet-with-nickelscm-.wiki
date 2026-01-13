@@ -74,7 +74,7 @@
 
 <img src="https://github.com/user-attachments/assets/a66fe57d-6cef-43b0-b068-152c12902192" width="800" height="500"/>
 <img width="828" height="371" alt="image" src="https://github.com/user-attachments/assets/5c3d05ca-2cd5-438b-b718-8c52e5900463" />
-<img width="2145" height="1165" alt="image" src="https://github.com/user-attachments/assets/727c9e00-b8e0-498d-b01b-f83c9ad2c860" />
+<img src="https://github.com/user-attachments/assets/727c9e00-b8e0-498d-b01b-f83c9ad2c860" width="800" height="500"/>
 
 
 ## 🧩 핵심 기능
