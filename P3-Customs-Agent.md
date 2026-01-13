@@ -9,10 +9,14 @@
 * **Tariff Table 조회**: 국가/HS/품목명 필터링
 * **RAG Q&A**: ChromaDB 기반 검색(키워드+벡터 Hybrid)로 정확도 강화
 * **Tool Call(2개)**: 관세율 조회 / 관세액 계산
-<img width="1553" height="941" alt="image" src="https://github.com/user-attachments/assets/b12d6783-a6b2-4e60-9573-d12c7cc27085" />
-<img width="808" height="278" alt="image" src="https://github.com/user-attachments/assets/4b12f8fb-40a9-408a-920a-6b6cf916613b" />
-<img width="1230" height="611" alt="image" src="https://github.com/user-attachments/assets/fc7dad52-addd-4e85-9c10-5750a2dadc85" />
-<img width="1351" height="602" alt="image" src="https://github.com/user-attachments/assets/9b0bc6b1-79ae-4e3a-94fd-8b5da716d0b8" />
+
+
+<img src="https://github.com/user-attachments/assets/b12d6783-a6b2-4e60-9573-d12c7cc27085"  width="800" height="500"/>
+
+<img src="https://github.com/user-attachments/assets/4b12f8fb-40a9-408a-920a-6b6cf916613b" width="800" height="500"/>
+<img src="https://github.com/user-attachments/assets/fc7dad52-addd-4e85-9c10-5750a2dadc85" width="800" height="500"/>
+<img src="https://github.com/user-attachments/assets/9b0bc6b1-79ae-4e3a-94fd-8b5da716d0b8"  width="800" height="500"/>
+
 
 ---
 
