@@ -1,4 +1,4 @@
-# 02. P8: Agent Master (멀티에이전트 오케스트레이터)
+# 02. P8: multi-agent router + Orchestrator
 
 ## 📌 목적
 
@@ -48,7 +48,7 @@ self.agent_dependencies = {'p6': ['p2', 'p3', 'p7']}
 
 ---
 
-## ✔️ 2. 질문 의도 기반 계획 수립(Initial Planning)
+## ✔️ 2. 에이전트 선정 + 라우팅 
 
 사용자 질문에 포함된 키워드(재고/가격/통관/물류/품질/원가 등)를 기반으로
 실행할 에이전트를 선정한다.
