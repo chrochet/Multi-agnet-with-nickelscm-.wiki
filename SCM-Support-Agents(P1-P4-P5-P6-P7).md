@@ -50,8 +50,8 @@
 발주 번호(PO) 기반으로 운송 단계(선적~통관)를 **타임라인 형태로 시각화**하고,
 챗봇 질문으로 ETA/현황/서류/수량을 조회할 수 있다.
 
-<img width="2130" height="1112" alt="image" src="https://github.com/user-attachments/assets/bd0b1181-ff96-435b-9c28-abdfbbba9b9b" />
 
+<img src="https://github.com/user-attachments/assets/bd0b1181-ff96-435b-9c28-abdfbbba9b9b" width="800" height="500"/>
 
 ## 🧩 핵심 기능
 
@@ -71,7 +71,8 @@
 스펙 기준 합격/불합격 판정 + 공급사 SRM 리스크를 산출한다.
 
 
-<img width="2072" height="1305" alt="image" src="https://github.com/user-attachments/assets/a66fe57d-6cef-43b0-b068-152c12902192" />
+
+<img src="https://github.com/user-attachments/assets/a66fe57d-6cef-43b0-b068-152c12902192" width="800" height="500"/>
 <img width="828" height="371" alt="image" src="https://github.com/user-attachments/assets/5c3d05ca-2cd5-438b-b718-8c52e5900463" />
 <img width="2145" height="1165" alt="image" src="https://github.com/user-attachments/assets/727c9e00-b8e0-498d-b01b-f83c9ad2c860" />
 
@@ -111,7 +112,8 @@
 발주 필요 여부를 자동 추천한다.
 
 
-<img width="1727" height="1178" alt="image" src="https://github.com/user-attachments/assets/77f504c1-1e85-4192-9bcc-ea785da86404" />
+<img src="https://github.com/user-attachments/assets/77f504c1-1e85-4192-9bcc-ea785da86404" width="800" height="500"/>
+
 
 ## 🧩 핵심 기능
 
