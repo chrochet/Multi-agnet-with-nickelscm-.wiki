@@ -99,6 +99,6 @@ if url_match:
 
 ## 📌 출력 예시(포맷)
 
-<img width="1414" height="788" alt="image" src="https://github.com/user-attachments/assets/160f2a50-1fa0-4e59-bf4f-7284ebfde7f7" />
+<img width="1414" height="500" alt="image" src="https://github.com/user-attachments/assets/160f2a50-1fa0-4e59-bf4f-7284ebfde7f7" />
 
 <img width="1668" height="285" alt="image" src="https://github.com/user-attachments/assets/2c30ea99-7ad8-40b6-a8ce-02ab164272d0" />
