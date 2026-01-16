@@ -99,12 +99,3 @@ elif mfn_rate_float > 3.0:
 else:
     risk_level = "low"
 ```
-
----
-
-## 📌 출력 예시
-
-* 질문 분석 결과(JSON)
-* 답변(근거 포함)
-* 참고 데이터(조회된 관세 레코드)
-* (선택) 관세 리스크 레벨(low/medium/high)
