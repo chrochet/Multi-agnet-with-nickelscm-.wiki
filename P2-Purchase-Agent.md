@@ -99,9 +99,6 @@ if url_match:
 
 ## 📌 출력 예시(포맷)
 
-* 현재 가격 / 7일 후 예측 가격 / 변동률
-* 주요 원인 변수 Top-3
-* 관련 뉴스 Top-3(링크 + 관련도)
-* (선택) 기사 링크 요약 + 구매 인사이트
+<img width="1414" height="788" alt="image" src="https://github.com/user-attachments/assets/160f2a50-1fa0-4e59-bf4f-7284ebfde7f7" />
 
----
+<img width="1668" height="285" alt="image" src="https://github.com/user-attachments/assets/2c30ea99-7ad8-40b6-a8ce-02ab164272d0" />
