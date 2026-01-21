@@ -39,6 +39,12 @@ GOOGLE_CSE_ID=발급받은_CSE_ID
 ---
 
 ## ✔️ 1. 가격 예측(ML)
+예측값이 현재보다 1% 이상 높다 → 상승
+
+예측값이 현재보다 1% 이상 낮다 → 하락
+
+그 사이 → 안정
+구매 의사결정 제공
 
 💻 code | 가격 예측 핵심
 
@@ -57,7 +63,9 @@ elif predicted_price < current_price * 0.99:
 
 ## ✔️ 2. SHAP 기반 원인(Top Features) 추출
 
+
 * 예측 변동의 주요 원인을 **설명 가능한 변수 Top-3**로 제공
+ex) 7일 후 가격이 올라간다고 예측했는데, 그 원인이 된 변수 3개를 뽑아줘.
 
 💻 code | SHAP Top Feature
 
