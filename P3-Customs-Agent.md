@@ -1,9 +1,9 @@
 
-# P3: Customs Agent (Tool Call + Tariff RAG)
+# P3: Customs Agent (Tool Call)
 
 ## 📌 목적
 
-수입 통관 업무를 위해 **HS Code / MFN 관세율 / 관세 계산** 질의에 대해
+수입 통관 업무를 위해 **HS Code / 관세율 질의에 대해
 **Tool Call + RAG**를 결합해 근거 기반 답변을 제공한다.
 
 * **Tariff Table 조회**: 국가/HS/품목명 필터링
@@ -85,7 +85,7 @@ P3 Q&A는 아래 두 Tool을 상황에 따라 자동 호출한다.
 
 ---
 
-## ✔️ 4. 리스크 요약(포트폴리오 포인트)
+## ✔️ 4. 리스크 요
 
 * 분석 결과에서 `mfn_rate`를 추출해 **low/medium/high**로 단순 리스크 레벨을 생성
 
