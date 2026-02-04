@@ -82,20 +82,3 @@ P3 Q&A는 아래 두 Tool을 상황에 따라 자동 호출한다.
 질문: "CIF 20000달러, MFN 10%면 관세?"
 → TOOL_CALCULATE 호출
 ```
-
----
-
-## ✔️ 4. 리스크 요
-
-* 분석 결과에서 `mfn_rate`를 추출해 **low/medium/high**로 단순 리스크 레벨을 생성
-
-💻 code | 리스크 레벨 산정
-
-```python
-if mfn_rate_float > 8.0:
-    risk_level = "high"
-elif mfn_rate_float > 3.0:
-    risk_level = "medium"
-else:
-    risk_level = "low"
-```
