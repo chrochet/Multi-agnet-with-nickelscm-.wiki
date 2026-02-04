@@ -63,7 +63,8 @@ elif predicted_price < current_price * 0.99:
 ## ✔️ 2. SHAP 기반 원인(Top Features) 추출
 
 
-* 예측 변동의 주요 원인을 **설명 가능한 변수 Top-3**로 제공
+* 예측 변동의 주요 원인을 설명 가능한 변수 Top-3로 제공 
+
 ex) 7일 후 가격이 올라간다고 예측했는데, 그 원인이 된 변수 3개를 뽑아줘.
 
 💻 code | SHAP Top Feature
@@ -77,7 +78,7 @@ top_features = get_top_shap_features(explainer, input_data_df, feature_cols, top
 ## ✔️ 3. Google News 기반 RAG(근거 뉴스 검색)
 
 * SHAP 키워드로 검색 쿼리를 만들고
-* **기간 필터(최근 14일)** + **관련도 재정렬**로 Top-3 뉴스만 노출
+* 기간 필터(최근 14일)로 Top-3 뉴스만 노출
 
 💻 code | Google Custom Search(기간 필터)
 
@@ -92,7 +93,7 @@ res = service.cse().list(q=query, cx=GOOGLE_CSE_ID, num=5, sort=sort_by_date, lr
 ## ✔️ 4. 링크 요약(기사 본문 → OpenAI 요약)
 
 * 사용자가 URL을 입력하면 본문을 추출(BeautifulSoup)
-* OpenAI로 **2~3문장 요약 + [AI 인사이트]**를 생성
+* OpenAI로 2~3문장 요약 + AI 인사이트를 생성
 
 💻 code | URL 요약 트리거
 
