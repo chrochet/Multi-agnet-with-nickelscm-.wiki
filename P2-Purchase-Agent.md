@@ -1,4 +1,4 @@
-# P2: Purchase Agent (ML + SHAP + Google News RAG)
+# P2: Purchase Agent
 
 ## 📌 목적
 
