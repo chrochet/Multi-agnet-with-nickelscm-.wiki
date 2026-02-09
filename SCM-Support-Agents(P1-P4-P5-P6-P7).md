@@ -1,10 +1,9 @@
 
+구매 의사결정(니켈)에서 필요한 **SCM 전체 흐름을멀티페이지 에이전트(P1~P7) 구조로 구현
 
-# SCM Support Agents (P1/P4/P5/P6/P7)
+Plan → Logistics → Quality → Finance → Inventory
 
-구매 의사결정(니켈)에서 필요한 **SCM 전체 흐름(Plan → Logistics → Quality → Finance → Inventory)** 을멀티페이지 에이전트(P1~P7) 구조로 구현
-
-> P1~P7은 “핵심 구매 의사결정”을 보조하는 **Support Agents**
+> P1~P7은 핵심 구매 의사결정을 보조하는 **Support Agents**
 > 실제 기업 프로세스에서 사용하는 SCM 단계 흐름을 **한 화면에서 시뮬레이션/점검**할 수 있도록 설계했다.
 
 ---
@@ -20,6 +19,7 @@
 
 
 ---
+
 # P1: Plan Agent (Demand & Ordering Simulation)
 
 
@@ -27,6 +27,8 @@
 
 
 <img src="https://github.com/user-attachments/assets/5d56fc70-b89c-4d34-831f-02e5266a88fe" width="800" height="500"/>
+
+
 
 
 
