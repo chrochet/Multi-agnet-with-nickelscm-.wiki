@@ -20,7 +20,7 @@ Plan → Logistics → Quality → Finance → Inventory
 
 ---
 
-# P1: Plan Agent (Demand & Ordering Simulation)
+# P1: Plan Agent
 
 
 수요/재고/안전재고/리드타임을 입력하면 **권장 발주일**, **재고 소진 시점**, **부족 위험**을 계산한다.
@@ -54,7 +54,6 @@ Plan → Logistics → Quality → Finance → Inventory
 
 * PO별 상태 로그(status_log) 기반 상태 업데이트
 * ETA 기준 남은 일수 계산 → **지연 위험(delay_risk) 등급화**
-* 챗봇 질의 시 PO 정보를 검색하는 **RAG 형태 Retrieval 함수** 제공
 
 > ※ 현재는 프로토타입(가상 데이터 기반)으로 구성되어 있으며,
 > 실제 기업 환경에서는 ERP/물류 API로 데이터 연동 확장 가능
@@ -78,7 +77,6 @@ Plan → Logistics → Quality → Finance → Inventory
 * COA(PDF) 데이터 추출 → 항목별 수치 입력/검증
 * 스펙 기준 자동 판정 + 결과 저장
 * 불합격 시 SRM 단계/권고조치 제시
-* (옵션) 품질 이력 조회 + 변화 추이 시각화
 
 ---
 
@@ -91,7 +89,6 @@ Plan → Logistics → Quality → Finance → Inventory
 
 ## 🧩 핵심 기능
 
-* 공급 옵션(예: LME 연동/현물/장기계약) 생성
 * 가격·리드타임·결제조건 기반 **추천 점수** 산출
 * 총 원가 계산(관세/부가세/환율)
 * 회계 전표(Dr/Cr) + 인보이스 초안 자동 생성
@@ -100,7 +97,6 @@ Plan → Logistics → Quality → Finance → Inventory
 
 # 07. P7: Inventory Agent (FIFO Stock & ROP Recommendation)
 
-## 📌 목적
 
 현재고를 FIFO로 관리하고, 최근 사용량 기반으로 재주문점(ROP)을 계산해
 발주 필요 여부를 자동 추천한다.
