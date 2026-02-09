@@ -55,7 +55,10 @@ mypages/
   p8_agent.py
 ```
 
----
+</div>
+</details>
+
+
 
 ## ✔️ 2. 사이드바 라우팅
 
@@ -102,7 +105,9 @@ elif menu.startswith("8."):
 
 P8은 일반 페이지가 아니라 **챗봇 스타일 UI**로 구현되어, 사용자가 자연어로 질문하면 `p8_agent_main()`이 실행된다.
 
-💻 code | 대화 UI(app.py)
+<details>
+<summary>💻 code |대화UI </summary>
+<div markdown="1">
 
 ```python
 if "agent_messages" not in st.session_state:
@@ -119,3 +124,6 @@ if prompt := st.chat_input("여기에 질문을 입력하세요..."):
     with st.chat_message("assistant"):
         p8_agent_main(prompt)
 ```
+
+</div>
+</details>
