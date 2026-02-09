@@ -2,8 +2,6 @@
 
 # SCM Support Agents (P1/P4/P5/P6/P7)
 
-## 📌 목적
-
 구매 의사결정(니켈)에서 필요한 **SCM 전체 흐름(Plan → Logistics → Quality → Finance → Inventory)** 을멀티페이지 에이전트(P1~P7) 구조로 구현
 
 > P1~P7은 “핵심 구매 의사결정”을 보조하는 **Support Agents**
@@ -24,7 +22,6 @@
 ---
 # P1: Plan Agent (Demand & Ordering Simulation)
 
-## 📌 목적
 
 수요/재고/안전재고/리드타임을 입력하면 **권장 발주일**, **재고 소진 시점**, **부족 위험**을 계산한다.
 
@@ -44,7 +41,6 @@
 
 # P4: Logistics Agent (PO Tracking RAG)
 
-## 📌 목적
 
 발주 번호(PO) 기반으로 운송 단계(선적~통관)를 **타임라인 형태로 시각화**하고,
 챗봇 질문으로 ETA/현황/서류/수량을 조회할 수 있다.
@@ -64,7 +60,6 @@
 ---
 # P5: Quality Agent (COA Parsing & SRM Risk)
 
-## 📌 목적
 
 공급사 성적서(COA PDF)를 업로드하면 품질 정보를 추출하고,
 스펙 기준 합격/불합격 판정 + 공급사 SRM 리스크를 산출한다.
@@ -86,8 +81,6 @@
 ---
 
 # P6: Finance Agent (Total Cost & Journal Draft)
-
-## 📌 목적
 
 예측 단가/발주량 기반으로 공급사 시나리오를 비교하고,
 관세/환율/부가세를 반영한 총 원가를 계산한다.
