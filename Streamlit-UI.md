@@ -61,7 +61,9 @@ mypages/
 
 앱의 사이드바에서 단계별 프로세스를 선택하고 선택 결과에 따라 해당 페이지 함수가 실행된다.
 
-💻 code | 사이드바 메뉴 + 라우팅(app.py)
+<details>
+<summary>💻 code | explanation_prompt_template</summary>
+<div markdown="1">
 
 ```python
 st.sidebar.title("📦 프로세스 선택")
@@ -92,6 +94,8 @@ elif menu.startswith("8."):
     p8_agent_main(prompt)
 ```
 
+</div>
+</details>
 ---
 
 ## ✔️ 3. P8 챗봇 UI 인터페이스
