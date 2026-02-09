@@ -45,8 +45,9 @@ GOOGLE_CSE_ID=발급받은_CSE_ID
 그 사이 → 안정
 구매 의사결정 제공
 
-💻 code | 가격 예측 핵심
-
+<details>
+<summary>💻 code | 가격 예측</summary>
+<div markdown="1">
 ```python
 predicted_price = predict_price(model, feature_cols, current_context_data, scaler)
 current_price = current_context_data["Ni_price"]
@@ -57,6 +58,8 @@ if predicted_price > current_price * 1.01:
 elif predicted_price < current_price * 0.99:
     price_trend = "down"
 ```
+</div>
+</details>
 
 ---
 
@@ -67,11 +70,15 @@ elif predicted_price < current_price * 0.99:
 
 ex) 7일 후 가격이 올라간다고 예측했는데, 그 원인이 된 변수 3개를 뽑아줘.
 
-💻 code | SHAP Top Feature
+<details>
+<summary>💻 code | SHAP Top-3 </summary>
+<div markdown="1">
 
 ```python
 top_features = get_top_shap_features(explainer, input_data_df, feature_cols, top_n=3)
 ```
+</div>
+</details>
 
 ---
 
@@ -80,13 +87,17 @@ top_features = get_top_shap_features(explainer, input_data_df, feature_cols, top
 * SHAP 키워드로 검색 쿼리를 만들고
 * 기간 필터(최근 14일)로 Top-3 뉴스만 노출
 
-💻 code | Google Custom Search(기간 필터)
+<details>
+<summary>💻 code | </summary>
+<div markdown="1">
 
 ```python
 service = build("customsearch", "v1", developerKey=GOOGLE_API_KEY)
 sort_by_date = f"date:r:{start_date:%Y%m%d}:{end_date:%Y%m%d}"
 res = service.cse().list(q=query, cx=GOOGLE_CSE_ID, num=5, sort=sort_by_date, lr='lang_ko').execute()
 ```
+</div>
+</details>
 
 ---
 
@@ -95,13 +106,17 @@ res = service.cse().list(q=query, cx=GOOGLE_CSE_ID, num=5, sort=sort_by_date, lr
 * 사용자가 URL을 입력하면 본문을 추출(BeautifulSoup)
 * OpenAI로 2~3문장 요약 + AI 인사이트를 생성
 
-💻 code | URL 요약 트리거
+<details>
+<summary>💻 code | URL 요약  </summary>
+<div markdown="1">
 
 ```python
 url_match = re.search(r'https?://\S+', prompt)
 if url_match:
     summary = summarize_url_content(url_match.group(0))
 ```
+</div>
+</details>
 
 ---
 
