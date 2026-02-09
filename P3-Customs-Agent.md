@@ -37,6 +37,8 @@
 <details>
 <summary>💻 code | </summary>
 <div markdown="1">
+
+
 ```python
 if selected_country != "전체":
     df = df[df["country"] == selected_country]
@@ -59,6 +61,8 @@ if product_query:
 <details>
 <summary>💻 code | </summary>
 <div markdown="1">
+
+
 ```python
 client = get_chroma_client()
 existing = [c.name for c in client.list_collections()]
@@ -83,6 +87,7 @@ P3 Q&A는 아래 두 Tool을 상황에 따라 자동 호출한다.
 <details>
 <summary>💻 code | Tool Call </summary>
 <div markdown="1">
+
 ```text
 질문: "일본에서 nickel 수입 시 MFN 관세율은?"
 → TOOL_SEARCH_TARIFF 호출 + RAG 근거 문서 결합
