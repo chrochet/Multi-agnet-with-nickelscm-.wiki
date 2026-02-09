@@ -1,5 +1,5 @@
 
-구매 의사결정(니켈)에서 필요한 **SCM 전체 흐름을멀티페이지 에이전트(P1~P7) 구조로 구현
+구매 의사결정(니켈)에서 필요한 SCM 전체 흐름을멀티페이지 에이전트(P1~P7) 구조로 구현
 
 Plan → Logistics → Quality → Finance → Inventory
 
