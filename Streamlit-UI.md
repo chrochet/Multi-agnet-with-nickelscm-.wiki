@@ -39,7 +39,6 @@ streamlit run app.py
 
 `mypages/` 폴더에서 단계별 페이지를 분리하여 관리한다.
 
-💻 code | 프로젝트 구조 예시
 
 ```text
 app.py
@@ -65,7 +64,7 @@ mypages/
 앱의 사이드바에서 단계별 프로세스를 선택하고 선택 결과에 따라 해당 페이지 함수가 실행된다.
 
 <details>
-<summary>💻 code | explanation_prompt_template</summary>
+<summary>💻 code </summary>
 <div markdown="1">
 
 ```python
