@@ -2,7 +2,7 @@
 
 ## 📌 목적
 
-Streamlit 기반으로 **SRM & SCM 통합 관리 시스템**을 구현&nbsp
+Streamlit 기반으로 ** SCM 통합 관리 시스템**을 구현&nbsp
 P1~P7(분석 페이지)와 P8(의사결정 Agent) 제공
 
 ---
