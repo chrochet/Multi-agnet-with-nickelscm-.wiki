@@ -95,7 +95,7 @@ Plan → Logistics → Quality → Finance → Inventory
 
 ---
 
-# 07. P7: Inventory Agent (FIFO Stock & ROP Recommendation)
+# P7: Inventory Agent (FIFO Stock & ROP Recommendation)
 
 
 현재고를 FIFO로 관리하고, 최근 사용량 기반으로 재주문점(ROP)을 계산해
