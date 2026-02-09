@@ -34,8 +34,9 @@
 
 * 국가 / HS Code / 품목(desc)로 필터
 
-💻 code | 필터링 로직(요약)
-
+<details>
+<summary>💻 code | </summary>
+<div markdown="1">
 ```python
 if selected_country != "전체":
     df = df[df["country"] == selected_country]
@@ -45,6 +46,8 @@ if product_query:
     for token in product_query.split():
         df = df[df["desc"].str.contains(token, case=False, na=False)]
 ```
+</div>
+</details>
 
 ---
 
@@ -53,8 +56,9 @@ if product_query:
 * 컬렉션이 없으면 자동 구축
 * df + collection으로 RAG 엔진 생성
 
-💻 code | 초기화 핵심
-
+<details>
+<summary>💻 code | </summary>
+<div markdown="1">
 ```python
 client = get_chroma_client()
 existing = [c.name for c in client.list_collections()]
@@ -63,6 +67,8 @@ if COLLECTION_NAME not in existing:
 collection = client.get_collection(COLLECTION_NAME)
 engine = get_rag_engine(df, collection)
 ```
+</div>
+</details>
 
 ---
 
@@ -73,8 +79,10 @@ P3 Q&A는 아래 두 Tool을 상황에 따라 자동 호출한다.
 * `TOOL_SEARCH_TARIFF` : 국가 + 품목 기반 MFN 관세율 조회
 * `TOOL_CALCULATE` : CIF(과세가격) + 세율 기반 관세액 계산
 
-💻 code | ToolCall 사용 예(설명)
 
+<details>
+<summary>💻 code | Tool Call </summary>
+<div markdown="1">
 ```text
 질문: "일본에서 nickel 수입 시 MFN 관세율은?"
 → TOOL_SEARCH_TARIFF 호출 + RAG 근거 문서 결합
@@ -82,3 +90,5 @@ P3 Q&A는 아래 두 Tool을 상황에 따라 자동 호출한다.
 질문: "CIF 20000달러, MFN 10%면 관세?"
 → TOOL_CALCULATE 호출
 ```
+</div>
+</details>
