@@ -2,7 +2,7 @@
 
 ## 📌 목적
 
-니켈 구매 의사결정을 위해 **7일 후 니켈 가격을 예측**하고, 예측 변동의 **원인(설명가능성) + 관련 뉴스 근거**를 함께 제공한다.
+ **7일 후 니켈 가격을 예측**하고, 예측 변동의 **원인(설명가능성) + 관련 뉴스 근거**를 함께 제공한다.
 
 * **ML 예측**: 저장된 모델/스케일러로 7일 후 가격 예측
 * **뉴스 RAG(근거)**: Google Custom Search API로 기간 기반 뉴스 검색 → 관련도 재정렬 → 링크 요약(OpenAI)
@@ -38,11 +38,11 @@ GOOGLE_CSE_ID=발급받은_CSE_ID
 ---
 
 ## ✔️ 1. 가격 예측(ML)
-예측값이 현재보다 1% 이상 높다 → 상승
+* 예측값이 현재보다 1% 이상 높다 → 상승
 
-예측값이 현재보다 1% 이상 낮다 → 하락
+* 예측값이 현재보다 1% 이상 낮다 → 하락
 
-그 사이 → 안정
+* 그 사이 → 안정
 구매 의사결정 제공
 
 <details>
@@ -88,7 +88,7 @@ top_features = get_top_shap_features(explainer, input_data_df, feature_cols, top
 * 기간 필터(최근 14일)로 Top-3 뉴스만 노출
 
 <details>
-<summary>💻 code | </summary>
+<summary>💻 code </summary>
 <div markdown="1">
 
 ```python
@@ -103,8 +103,8 @@ res = service.cse().list(q=query, cx=GOOGLE_CSE_ID, num=5, sort=sort_by_date, lr
 
 ## ✔️ 4. 링크 요약(기사 본문 → OpenAI 요약)
 
-* 사용자가 URL을 입력하면 본문을 추출(BeautifulSoup)
-* OpenAI로 2~3문장 요약 + AI 인사이트를 생성
+* 사용자가 URL을 입력시 본문 추출(BeautifulSoup)
+* 2~3문장 요약, 인사이트 생성
 
 <details>
 <summary>💻 code | URL 요약  </summary>
@@ -120,7 +120,9 @@ if url_match:
 
 ---
 
-## 📌 출력 예시(포맷)
+
+
+## 📌 출력사진 
 
 <img width="1414" height="500" alt="image" src="https://github.com/user-attachments/assets/160f2a50-1fa0-4e59-bf4f-7284ebfde7f7" />
 
